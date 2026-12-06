@@ -74,8 +74,9 @@ one test to add or run. No docs on disk.
 ### smol
 
 1. Write `design.md` from `templates/design.md`.
-2. Skip the `HITL` section.
-3. `Stages`: 1–5.
+2. Run the **design grill** (section 4), one round only.
+3. Skip the `HITL` section.
+4. `Stages`: 1–5.
 
 ### medium
 
@@ -85,7 +86,8 @@ Write the docs in this order. Each one reads the previous one.
    Skip if it already exists.
 2. `proposal.md` (`templates/proposal.md`): summary (1–3 sentences), why (1–3 sentences),
    high-level overview of what changes.
-3. `design.md` (`templates/design.md`) with **1–2 HITL markers**.
+3. `design.md` (`templates/design.md`) with **1–2 HITL markers**. Run the **design grill**
+   (section 4) first. `Stages` start with **Red** and **Green** (section 5).
 
 Stop after `proposal.md` and run the **proposal gate** (below) before writing `design.md`.
 
@@ -93,10 +95,8 @@ Stop after `proposal.md` and run the **proposal gate** (below) before writing `d
 
 1. Summary in chat, 3–6 bullets: what changes, why, the riskiest part. Highlight (bold)
    anything unclear, risky, or costly to change later.
-2. Call `AskUserQuestion` for each open point that changes the design: the direction itself,
-   every `Open decisions` item, and any ⚠️ assumption or ❌ gap that matters. 1–4 questions,
-   2–4 options each, recommended option first with "(Recommended)". Skip points that have
-   an obvious default; state the default instead.
+2. Grill (section 4) on the proposal: the direction itself, every `Open decisions` item,
+   and any ⚠️ assumption or ❌ gap that matters.
 3. Write the answers back to `proposal.md` (tick the decision, note the pick). Then continue.
 
 ### big
@@ -105,12 +105,46 @@ Stop after `proposal.md` and run the **proposal gate** (below) before writing `d
 2. `research.md` (`templates/research.md`): existing patterns in the code, verified facts
    vs assumptions vs gaps, decision matrix. Use subagents for broad code search if needed.
 3. `proposal.md`, as for medium. Run the proposal gate.
-4. `design.md` with **3–5 HITL markers**.
-5. `tasks.md` (`templates/tasks.md`): each task has a delegation marker (below).
+4. `design.md` with **3–5 HITL markers**. Run the **design grill** (section 4) first.
+5. `tasks.md` (`templates/tasks.md`): each task has a delegation marker (below). Phases
+   after setup are **Red**, then **Green** (section 5).
 6. `validation.md` (`templates/validation.md`): one block per HITL marker, with exact
    CLI commands to run or the URL to open, and the expected result.
 
-## 4. Markers
+## 4. Grill
+
+Ask before you write, so the doc holds no guesses.
+
+- **Proposal grill** (in the proposal gate): direction, scope, out of scope, open decisions.
+- **Design grill** (before `design.md`): data flow, types and signatures on the critical
+  path, error handling, test scenarios, anything the code read left ⚠️ or ❌.
+
+Steps:
+
+1. List open points that change the doc. Drop points with an obvious default; write the
+   default in the doc instead.
+2. Drop points the user already answered in this session, in `input.md`, or at an earlier
+   gate. Never ask twice.
+3. Call `AskUserQuestion`: 1–4 questions, most important first, 2–4 options each,
+   recommended option first with "(Recommended)".
+4. Answers open new points? Ask again. Stop when none is left, or after 3 rounds (smol: 1).
+   Put what is still open under `Open decisions` with its default, and go on.
+5. Write each answer into the doc it shaped.
+
+## 5. Build order (medium, big)
+
+Core first, tests first. "Core" = the functions and types in `Types: critical path`.
+
+1. **Red: core stubs + tests.** Add the core types and functions with their real signatures
+   and stub bodies that throw (`NotImplementedError`, `throw new Error("not implemented")`).
+   Write the core tests from `Test scenarios` (T1–T3) against the stubs. Run them.
+   Done when: the tests run and fail on the stub error only, not on import, syntax,
+   or setup errors.
+2. **Green: core implementation.** Fill the stubs. Do not edit the Red tests to make them
+   pass; if one looks wrong, say why and ask first. Done when: the core tests pass.
+3. Then integration (wiring, CLI, errors) and polish. Each stage leaves tests green.
+
+## 6. Markers
 
 **HITL** (human in the loop). A point where a human must check before work continues.
 Put it inline at the decision it guards and list every marker in the `HITL` section:
@@ -135,12 +169,13 @@ When the tasks run later, spawn the marked agent with `effort: "medium"`. If tho
 agents do not exist, use a general-purpose agent with the model from the table.
 Mark `[P]` when a task can run in parallel (different files, no dependency).
 
-## 5. Finish
+## 7. Finish
 
 - Re-read every doc once. Cut any line that does not help someone implement or review.
 - Check that file paths and type names exist (or are marked as new).
 - Check design principles: every complex part has a `Why complex` line, or is cut.
+- medium/big: `Stages` (or `tasks.md` phases) start with Red, then Green.
 - Report: the tier, the doc paths, the HITL list. Highlight (bold) what is unclear or
-  important. Ask remaining open questions with `AskUserQuestion` (same rules as the
-  proposal gate), not as prose. Do not start implementing unless the user asks.
+  important. Ask remaining open questions with `AskUserQuestion` (Grill rules, section 4),
+  not as prose. Do not start implementing unless the user asks.
 - big tier: next step is "execute tasks.md in <folder>" (see Markers for agents and HITL stops).

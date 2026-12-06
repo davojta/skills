@@ -71,6 +71,9 @@ Tier: <smol | medium | big> · Date: <YYYY-MM-DD> · Proposal: [proposal.md](pro
 
 ## Stages
 
-<!-- smol: 1–5. Each stage leaves tests green. -->
+<!-- smol: 1–5. Each stage leaves tests green.
+     medium/big: stage 1 is Red, stage 2 is Green (SKILL.md section 5). Only Red ends with failing tests. -->
 
-1. <stage>: <files>. Done when: <test or check>.
+1. Red: core stubs + tests T1–T3: <files>. Done when: tests fail on the stub error only.
+2. Green: core implementation: <files>. Done when: core tests pass.
+3. <stage>: <files>. Done when: <test or check>.

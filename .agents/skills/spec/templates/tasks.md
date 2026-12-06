@@ -11,28 +11,33 @@ Format: `- [ ] T<NNN> [<agent>] [P?] <what>`: `<files>`
 
 - [ ] T001 [low-dev] <deps / config / scaffolding>: `<files>`
 
-## Phase 2: Core
+## Phase 2: Red (core stubs + tests)
 
-- [ ] T002 [high-dev] <types and interfaces from design.md>: `<files>`
-- [ ] T003 [mid-dev] [P] <component A>: `<files>`
-- [ ] T004 [mid-dev] [P] <component B>: `<files>`
+- [ ] T002 [high-dev] Core types and function stubs from design.md (real signatures, bodies throw): `<files>`
+- [ ] T003 [mid-dev] Core tests T1–T3 from design.md, against the stubs: `tests/...`
+- [ ] T004 [low-dev] Run `<test command>`: tests fail on the stub error only, report anything else
+
+## Phase 3: Green (core implementation)
+
+- [ ] T005 [mid-dev] [P] <component A>: `<files>`
+- [ ] T006 [mid-dev] [P] <component B>: `<files>`
+- [ ] T007 [low-dev] Run `<test command>`: core tests pass. Red tests unchanged
 - [ ] **HITL-1**: <check from design.md>
 
-## Phase 3: Integration
+## Phase 4: Integration
 
-- [ ] T005 [mid-dev] <wire components, CLI, errors>: `<files>`
+- [ ] T008 [mid-dev] <wire components, CLI, errors>: `<files>`
 
-## Phase 4: Tests and polish
+## Phase 5: Polish
 
-- [ ] T006 [mid-dev] [P] Tests T1–T3 from design.md: `tests/...`
-- [ ] T007 [low-dev] Run `<test command>` and `<lint command>`, report failures
-- [ ] T008 [low-dev] [P] Update docs: `<files>`
+- [ ] T009 [low-dev] Run `<test command>` and `<lint command>`, report failures
+- [ ] T010 [low-dev] [P] Update docs: `<files>`
 
 ## Dependencies
 
-- T002 blocks T003, T004
-- T003, T004 block T005
-- Core before tests and polish
+- T002 blocks T003; T003 blocks T004
+- T004 blocks T005, T006 (Red before Green)
+- T005, T006 block T007; Green before integration and polish
 
 ## Task detail
 
