@@ -55,9 +55,11 @@ in `rules.md` from this folder.
 ## 3. Merge (big tier only)
 
 1. Drop duplicates: same file and same problem. Keep the clearest one.
-2. Group the same pain repeated across batches into one finding.
-3. Sort: bugs first, then by Grug Scale. Ten findings max.
-4. Grade: start from the lowest batch grade, then adjust for cross-batch findings.
+2. Check each finding yourself: open the file and follow the path. An agent's finding is a
+   claim, not proof. Cannot confirm it in the code? Drop it.
+3. Group the same pain repeated across batches into one finding.
+4. Sort: bugs first, then by Grug Scale. Ten findings max.
+5. Grade: start from the lowest batch grade, then adjust for dropped and cross-batch findings.
 
 ## 4. Report
 
