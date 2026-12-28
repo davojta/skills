@@ -124,6 +124,8 @@ With a free-form `input.md` kept outside the repo, force the `medium` tier:
 
 Every build starts with a first slice: the thinnest path that really runs, checked with one smoke test. For a `big` change, the skill can build that slice before it writes the design, and can add `explainer.html`, a page that tracks progress.
 
+For `medium` and `big`, you think first at two short stops: you sketch the design before the skill shows its own, and you explain the change to a colleague after the first slice. Say "skip" to pass. What you missed goes to `~/.agent/learning-log.md`, a private file outside the repo.
+
 With free text, docs go to `docs/tasks/<date>-<slug>/` if the repo already has `docs/tasks/`. If it does not, the skill asks whether to create that folder or use one you name.
 
 ### grill-design
@@ -172,6 +174,8 @@ The page uses:
 ```
 
 Writes `retro.md` in the task folder. Session timings come from Claude Code logs in `~/.claude/projects`; without them it uses git and the PR only.
+
+It also asks for your own reflection: what was painful, where you relied on AI too much, and what to do by hand next time. Your answers go to `~/.agent/learning-log.md`, never to `retro.md`.
 
 ## Release
 

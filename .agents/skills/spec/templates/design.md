@@ -56,7 +56,7 @@ Tier: <smol | medium | big> · Date: <YYYY-MM-DD> · Proposal: [proposal.md](pro
 ## Stages
 
 <!-- big: delete this section, tasks.md has it. smol: 1–5 stages, Slice first, no Red/Green.
-     medium: as below (SKILL.md section 5). Only Red ends with failing tests. -->
+     medium: as below (SKILL.md section 6). Only Red ends with failing tests. -->
 
 Full check (`<typecheck>`, `<lint>`, `<all tests>`): before stage 1, after Green (medium), and at the end. In between: typecheck and the unit tests for the change, once. More only for a stage marked `Risky`.
 
@@ -64,7 +64,7 @@ Agents: the leading session spawns the marked agent with the marked effort, and 
 `low-dev` failed? Once more with high effort, then `mid-dev`. Over 10 files or several modules in a stage?
 Split it over parallel `low-dev` agents, then one check by `mid-dev`, or by `high-dev` if `Risky` or before HITL.
 
-1. [mid-dev:medium] Slice: `<files>`. Done when: T1 and the smoke test pass.
+1. [mid-dev:medium] Slice: `<files>`. Done when: T1 and the smoke test pass. Then the explain stop: the user explains the change to a colleague in about 5 sentences, before the agent shows its own version. Ask 1–3 reviewer questions without fixes, then compare. Log what they missed in `~/.agent/learning-log.md`. "skip" is fine. <!-- smol, or already done: delete the stop -->
 2. [mid-dev:medium] Red: `<files>`. Done when: T1 passes, new tests fail on the stub error only.
 3. [low-dev:medium] Green: `<files>`. Done when: smoke test and full check pass. `high-dev` checks, then stop at [HITL-1].
 4. [low-dev:medium] <rest>: `<files>`. Done when: full check passes.

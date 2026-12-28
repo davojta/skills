@@ -16,6 +16,7 @@ Format: `- [ ] T<NNN> [<agent>:<effort>] [P?] <goal>`: `<files>`. Done when: <ch
 <!-- Already built? Delete this phase. -->
 
 - [ ] T001 [mid-dev:medium] <thinnest path through the real entry point>: `<files>`. Done when: T1 and the smoke test pass
+- [ ] **Explain stop**: the user explains the change to a colleague in about 5 sentences, before the agent shows its own version. Ask 1–3 reviewer questions without fixes, then compare. Log what they missed in `~/.agent/learning-log.md`. "skip" is fine.
 
 ## Phase 2: Red
 
