@@ -122,6 +122,8 @@ With a free-form `input.md` kept outside the repo, force the `medium` tier:
 
 `proposal.md` and `design.md` go next to `input.md`. The skill stops after `proposal.md` to ask about open decisions.
 
+Every build starts with a first slice: the thinnest path that really runs, checked with one smoke test. For a `big` change, the skill can build that slice before it writes the design, and can add `explainer.html`, a page that tracks progress.
+
 With free text, docs go to `docs/tasks/<date>-<slug>/` if the repo already has `docs/tasks/`. If it does not, the skill asks whether to create that folder or use one you name.
 
 ### grill-design

@@ -36,6 +36,21 @@ Input: [input.md](input.md) · Status: <draft | complete | blocked>
 
 Decision: <option>. Why: <1–2 lines>.
 
+## First slice
+
+<!-- The smallest part that runs end to end and tests the riskiest ⚠️ or ❌ above. Real code, not a throwaway. -->
+
+- Path: <one real input> → <real entry point> → <real output>. Size: <smol | medium>, ~<n> files
+- Tests the guess: <⚠️ / ❌>. If wrong: <what changes in the design>
+- Build it before the design: <yes | no>, because <reason>
+
+## Slice result
+
+<!-- Only after the slice is built. Otherwise delete. -->
+
+- Proved: <what works, with the command and output>
+- Broke: <guess that was wrong> → <change to the design>
+
 ## References
 
 - <file paths, doc URLs, issues>
