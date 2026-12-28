@@ -101,14 +101,14 @@ Set `parent:` when the change belongs to an umbrella task.
 ### simple
 
 Call `EnterPlanMode`. The plan has: goal (1 line), success check, files to change, the
-steps with their agent markers (section 6), and one test to add or run. No docs on disk.
+steps with their agent markers (section 7), and one test to add or run. No docs on disk.
 
 ### smol
 
 1. Write `design.md` from `templates/design.md`.
 2. Run the **design grill** (section 4), one round only.
 3. Skip the `HITL` section.
-4. `Stages`: 1–5, starting with **Slice** (section 5), each with an agent marker (section 6).
+4. `Stages`: 1–5, starting with **Slice** (section 6), each with an agent marker (section 7).
 
 ### medium
 
@@ -119,9 +119,10 @@ Write the docs in this order. Each one reads the previous one.
 2. `proposal.md` (`templates/proposal.md`): summary (1–3 sentences), why (1–3 sentences),
    high-level overview of what changes.
 3. `design.md` (`templates/design.md`) with **1–2 HITL markers**. Run the **design grill**
-   (section 4) first. `Stages` follow section 5, each with an agent marker (section 6).
+   (section 4) first. `Stages` follow section 6, each with an agent marker (section 7).
 
 Stop after `proposal.md` and run the **proposal gate** (below) before writing `design.md`.
+Then run the **sketch stop**, and after the slice the **explain stop** (section 5).
 
 **Proposal gate**
 
@@ -138,9 +139,10 @@ Stop after `proposal.md` and run the **proposal gate** (below) before writing `d
    vs assumptions vs gaps, decision matrix, **first slice**. Use subagents for broad code
    search if needed.
 3. `proposal.md`, as for medium. Run the proposal gate, and ask there: **slice first?** (below)
-4. `design.md` with **3–5 HITL markers**. Run the **design grill** (section 4) first.
+4. `design.md` with **3–5 HITL markers**. Run the **sketch stop** (section 5), then the
+   **design grill** (section 4) first.
    No `Stages` section: `tasks.md` has them.
-5. `tasks.md` (`templates/tasks.md`): phases follow section 5, tasks follow section 6.
+5. `tasks.md` (`templates/tasks.md`): phases follow section 6, tasks follow section 7.
 6. `validation.md` (`templates/validation.md`): one block per HITL marker, with exact
    CLI commands to run or the URL to open, and the expected result.
 7. Ask once: **visual plan?** (below)
@@ -153,7 +155,8 @@ Make it as small as possible: smol if you can, medium at most.
   1. Spec and build it as its own change in `<folder>-slice/`. With a ledger, set `parent:`.
   2. Write `Slice result` in `research.md` and correct `proposal.md`. The direction changed?
      Run the proposal gate again.
-  3. Design the rest. The slice stays as real code, so the build starts at Red.
+  3. Run the explain stop (section 5) here, not in the build. The slice's own spec has neither stop.
+  4. Design the rest. The slice stays as real code, so the build starts at Red.
 - **Design it all now**: recommend this when the path is already proven in this repo.
   The slice is then phase 1, cut down to one task.
 
@@ -181,7 +184,39 @@ Steps:
    Put what is still open under `Open decisions` with its default, and go on.
 5. Write each answer into the doc it shaped.
 
-## 5. Build order
+## 5. You first (medium, big)
+
+Two short stops where the user thinks before the agent shows its answer, so they can defend the
+design and explain it to colleagues. On by default. The user says "skip": go on, no second ask.
+
+**Sketch stop**: after the proposal gate, before the design grill. Ask the user for a rough sketch:
+
+- the data flow, and the 2–4 main modules with what each one hides
+- what breaks first: edge cases, load, bad input
+- why this is not one prompt
+
+**Explain stop**: after the slice passes, before Red. Ask the user to explain the change to a
+colleague who has not seen it, in about 5 sentences: what changes and why, what the slice proved,
+and what is still missing (edge cases, performance, tests, docs).
+
+Both stops work the same way:
+
+1. Ask in chat as text, not with `AskUserQuestion`. Do not show or hint at your own answer: no
+   design, no options, no recommendation.
+2. Reply with the 1–3 weakest points, as questions and without fixes. At the explain stop, ask what
+   a strict reviewer would ask. The user revises once.
+3. Now show your answer and where the two differ. For each difference, say which one is better and
+   why. The user's can be the better one.
+4. Use the result. Sketch: it feeds the design grill, so do not ask again what it settled. Explain:
+   the user's final text, in their words, starts the PR description. It shows the design is wrong?
+   Fix the design first.
+5. Add a block to `~/.agent/learning-log.md` (create it if missing): date, task folder, stop, and
+   what the user missed, or "skipped". It is private: never copy it into the repo or a PR.
+
+One attempt, one round of feedback. No questions about syntax or trivia. Unattended run? Move the
+explain stop to the first HITL stop, so it does not block the build.
+
+## 6. Build order
 
 Get something real running first. smol: Slice, then the rest. medium and big: all four.
 "Core" = the functions and types in `Contracts`.
@@ -191,6 +226,7 @@ Get something real running first. smol: Slice, then the rest. medium and big: al
    It is one task.
    Too big? Cut cases and options, not layers. A refactor moves one caller.
    Done when: T1 and the `Smoke test` pass. If it shows the design is wrong, fix the design first.
+   medium and big: then the explain stop (section 5).
 2. **Red.** The other core types and functions with real signatures and bodies that throw,
    plus the other core tests. Done when: T1 passes, and the new tests fail on the stub error
    only, not on import, syntax, or setup errors.
@@ -209,7 +245,7 @@ Get something real running first. smol: Slice, then the rest. medium and big: al
 - Risky part (migration, data loss, security, concurrency)? Mark it `Risky` in its stage or task,
   and check it as much as needed.
 
-## 6. Markers
+## 7. Markers
 
 **HITL** (human in the loop). A point where a human must check before work continues.
 Describe it once in the `HITL` section, and put `[HITL-1]` in the stage or task list where work stops.
@@ -254,7 +290,7 @@ Spawn the marked agent with the marked `effort`. If those agents do not exist, u
 general-purpose agent with the model from the table. For a long unattended run, start the leading
 session on the strongest model you have (`fable` in Claude Code).
 
-## 7. Finish
+## 8. Finish
 
 - Re-read every doc once. Cut any line that does not help someone implement or review, any
   step the implementer can work out, and anything said twice. Check the length limits.

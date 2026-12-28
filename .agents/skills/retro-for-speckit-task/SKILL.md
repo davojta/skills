@@ -14,7 +14,7 @@ with what really happened.
 **No evidence, no finding.** Every claim points to a commit, a `file:line`, a PR comment, or a user
 quote with its session and time. Numbers come from a command. Never estimate how long something took.
 
-Retro on the process, not on people.
+Retro on the process, not on people. One exception: the user's own reflection (section 4).
 
 ## 1. Collect
 
@@ -84,7 +84,28 @@ stopped the agent and could have been asked earlier, and docs nobody used.
 Long idle time may only mean the user was away. A long `gap` inside a turn can be a slow command, or a
 permission prompt nobody saw. Find out which before you count it as agent time.
 
-## 4. Pick the fixes
+## 4. The user's reflection
+
+For the user alone, about how they worked with AI. They answer first. Ask in chat as text, all at once,
+before you show any finding about them:
+
+1. What was painful in this task?
+2. Where did you rely on AI too much? What could you not explain to a colleague without it?
+3. Where should you use your own brain more next time?
+
+Then add what the evidence shows, at most three points, each with its quote or ref:
+
+- what they missed at the sketch and explain stops, from this task's blocks in `~/.agent/learning-log.md`
+- decisions they accepted without a reason that later changed or were wrong
+- what they caught that the agent missed
+
+A quick "yes" is not proof of relying too much: the recommendation may have been good. Ask, do not judge.
+
+Agree on **one** thing to do by hand in the next task. Add the answers and that one thing to
+`~/.agent/learning-log.md` (create it if missing). Never put them in `retro.md`, the repo, or a PR: colleagues
+can read those. The user says "skip"? Go on.
+
+## 5. Pick the fixes
 
 At most **five**, the biggest saving first. Use the strongest kind of fix that works:
 
@@ -100,7 +121,7 @@ At most **five**, the biggest saving first. Use the strongest kind of fix that w
 - Removing a step, a question, or a doc that did not help counts as a fix. Look for at least one.
 - Nothing worth fixing? Say so and stop there.
 
-## 5. Write and approve
+## 6. Write and approve
 
 Write `retro.md` in the task folder from `templates/retro.md`. One page. Delete empty sections.
 
