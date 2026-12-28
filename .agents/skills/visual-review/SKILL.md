@@ -116,5 +116,9 @@ HTML rules:
    - `<name>` = branch name, with `/` replaced by `-`.
    - Commit: `commit-<short-hash>`. `HEAD`: `uncommitted`. Range: `<a>-<b>`.
 2. `mkdir -p` the folder. Write the file.
-3. Open it: `open <path>` on macOS, `xdg-open <path>` on Linux.
-4. Print the path. Stop. Do not edit code.
+3. Look at the page before the user does. Screenshot it in a headless browser, full page, light
+   and dark (`data-theme` on `<html>`). Fix what looks worst: diagrams that did not render,
+   clipped or overlapping text, empty sections, leftover example rows. Two rounds max.
+   No browser? Skip this step.
+4. Open it: `open <path>` on macOS, `xdg-open <path>` on Linux.
+5. Print the path, and what still looks weak or was not checked. Stop. Do not edit code.
