@@ -9,6 +9,7 @@
 | [`diagram-design`](.agents/skills/diagram-design/SKILL.md) | One standalone HTML page with an inline SVG diagram or chart: architecture, flowchart, sequence, data flow, timeline, bar, waterfall, line, heatmap, scatter, sankey. Adapted from [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn Lavery. |
 | [`dream`](.agents/skills/dream/SKILL.md) | Memory consolidation: mines recent Claude Code sessions for corrections, preferences and decisions, then proposes edits to your global memory and applies the ones you approve. |
 | [`showboat-evidence`](.agents/skills/showboat-evidence/SKILL.md) | After a task, write a runnable [Showboat](https://github.com/simonw/showboat) script that proves each acceptance criterion, for you to run and post as PR evidence. |
+| [`retro-for-speckit-task`](.agents/skills/retro-for-speckit-task/SKILL.md) | Retro on one finished `spec` / speckit task: compares the plan with what happened, reviews decisions and memory, finds what cost time and caused errors, then proposes at most five fixes and applies the ones you approve. |
 
 Agent:
 
@@ -26,7 +27,7 @@ It rates findings with 12 pains (checked against *A Philosophy of Software Desig
 
 ## Install
 
-Claude Code and Codex install the whole `ds` plugin: `spec`, `grill-design`, `grug-review`, `visual-review`, `diagram-design`, `dream`, `showboat-evidence`, and the `grug` agent. Only the Skills CLI can install a single skill.
+Claude Code and Codex install the whole `ds` plugin: `spec`, `grill-design`, `grug-review`, `visual-review`, `diagram-design`, `dream`, `showboat-evidence`, `retro-for-speckit-task`, and the `grug` agent. Only the Skills CLI can install a single skill.
 
 ### spec only
 
@@ -160,6 +161,15 @@ The page uses:
 - Diagrams: [pele](https://github.com/obsidianmd/pele) 1.3.0 (MIT), which renders Mermaid syntax
 - Icons: [Lucide](https://lucide.dev) via `lucide-static` 0.460.0 (ISC)
 - Font: [Inter](https://fonts.google.com/specimen/Inter) (Google Fonts)
+
+### retro-for-speckit-task
+
+```bash
+/ds:retro-for-speckit-task docs/tasks/2026-10-24-faster-deploy/      # finds the PR and sessions itself
+/ds:retro-for-speckit-task docs/tasks/2026-10-24-faster-deploy/ 42   # with the PR number
+```
+
+Writes `retro.md` in the task folder. Session timings come from Claude Code logs in `~/.claude/projects`; without them it uses git and the PR only.
 
 ## Release
 

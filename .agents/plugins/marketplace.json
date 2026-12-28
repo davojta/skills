@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "ds",
-      "description": "Size-based specs, design grilling, grug-style code review, visual HTML PR overviews, standalone diagrams, memory consolidation, and PR evidence scripts.",
+      "description": "Size-based specs, design grilling, grug-style code review, visual HTML PR overviews, standalone diagrams, memory consolidation, PR evidence scripts, and task retros.",
       "source": {
         "source": "local",
         "path": "./.agents"
