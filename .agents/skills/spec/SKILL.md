@@ -65,9 +65,9 @@ spec only the first one. The user can force a tier as the first argument (`/ds:s
 | Tier | Files | Modules | Risk | Output |
 |------|-------|---------|------|--------|
 | simple | 1–7 | 1 | none / minimal | plan mode, no docs |
-| smol | 8–15 | 2–3 | slight, contained | `design.md` |
-| medium | 16–30 | 4–7 | medium | `input.md` → `proposal.md` → `design.md` |
-| big | 31+ | 8+ | high | `input.md` → `research.md` → `proposal.md` → `design.md` → `tasks.md` + `validation.md` |
+| smol | 8–15 | 2–7 | slight, contained | `design.md` |
+| medium | 16–30 | 8–15 | medium | `input.md` → `proposal.md` → `design.md` |
+| big | 31+ | 16+ | high | `input.md` → `research.md` → `proposal.md` → `design.md` → `tasks.md` + `validation.md` |
 
 Module = a top-level package or folder under the source root (e.g. `src/<pkg>/`), plus `tests/`,
 `docs/`, CI, or packaging config.
@@ -183,12 +183,15 @@ Get something real running first. smol: Slice, then the rest. medium and big: al
    plus the other core tests. Done when: T1 passes, and the new tests fail on the stub error
    only, not on import, syntax, or setup errors.
 3. **Green.** Fill the stubs. Do not edit the tests to make them pass; if one looks wrong, say why
-   and ask first. Done when: core tests and smoke test pass.
-4. **Rest.** Remaining wiring, errors, docs. Done when: the full test suite passes.
+   and ask first. Done when: smoke test and full check pass.
+4. **Rest.** Remaining wiring, errors, docs. Done when: the full check passes.
 
 **Check little, on purpose.** Models over-check by default, and that costs more time than it saves:
 
-- After a change, run only the tests for that change, once. Run the full suite once, at the end.
+- **Full check** (typecheck, lint, all tests) at three points only: before the first change, after a
+  big chunk that crosses modules (usually Green), and at the end. The first run shows what already fails:
+  report it, do not fix it.
+- **Quick check** for everything in between: typecheck and the unit tests for the change, once.
 - Do not re-run passing tests, add benchmarks, or compare old and new output unless the spec asks.
 - Found other work? List it at the end, do not do it.
 - Risky part (migration, data loss, security, concurrency)? Mark it `Risky` in its stage or task,

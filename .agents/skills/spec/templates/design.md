@@ -58,9 +58,9 @@ Tier: <smol | medium | big> · Date: <YYYY-MM-DD> · Proposal: [proposal.md](pro
 <!-- big: delete this section, tasks.md has it. smol: 1–5 stages, Slice first, no Red/Green.
      medium: as below (SKILL.md section 5). Only Red ends with failing tests. -->
 
-Tests: only the ones for the change, once per stage. Full suite once, at the end. More only for a stage marked `Risky`.
+Full check (`<typecheck>`, `<lint>`, `<all tests>`): before stage 1, after Green (medium), and at the end. In between: typecheck and the unit tests for the change, once. More only for a stage marked `Risky`.
 
 1. Slice: `<files>`. Done when: T1 and the smoke test pass.
 2. Red: `<files>`. Done when: T1 passes, new tests fail on the stub error only.
-3. Green: `<files>`. Done when: core tests and smoke test pass. Then stop at [HITL-1].
-4. <rest>: `<files>`. Done when: full test suite passes.
+3. Green: `<files>`. Done when: smoke test and full check pass. Then stop at [HITL-1].
+4. <rest>: `<files>`. Done when: full check passes.

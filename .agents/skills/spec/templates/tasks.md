@@ -7,8 +7,8 @@ Format: `- [ ] T<NNN> [<agent>] [P?] <goal>`: `<files>`. Done when: <check>
   `low-dev` failed twice? Give the task to `mid-dev`.
 - `[P]`: can run in parallel. Everything else runs in order.
 - `HITL-n`: stop, ask the human, continue only after the check passes.
-- Tests: each task runs only the tests for what it changed, once. The full suite runs once, at
-  the end. No re-runs of passing tests. Only a task marked `Risky` gets more checks.
+- Full check (`<typecheck>`, `<lint>`, `<all tests>`): before T001, after Green, and at the end.
+  Each task in between: typecheck and the unit tests for what it changed, once. No re-runs of passing tests. Only a task marked `Risky` gets more checks.
 
 ## Phase 1: Slice
 
@@ -24,10 +24,10 @@ Format: `- [ ] T<NNN> [<agent>] [P?] <goal>`: `<files>`. Done when: <check>
 
 - [ ] T003 [low-dev] [P] <component A>: `<files>`. Done when: <its tests> pass
 - [ ] T004 [low-dev] [P] <component B>: `<files>`. Done when: <its tests> pass
-- [ ] T005 [high-dev] Check before HITL-1, one round. Done when: core tests and smoke test pass, no open findings
+- [ ] T005 [high-dev] Check before HITL-1, one round. Done when: full check and smoke test pass, no open findings
 - [ ] **HITL-1**: <check from design.md>
 
 ## Phase 4: Rest
 
 - [ ] T006 [low-dev] <remaining wiring, errors, docs>: `<files>`. Done when: <check>
-- [ ] T007 [mid-dev] Final check, fix small problems. Done when: `<full test command>` and `<lint command>` pass
+- [ ] T007 [mid-dev] Final check, fix small problems. Done when: full check passes
