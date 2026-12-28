@@ -90,14 +90,14 @@ Set `parent:` when the change belongs to an umbrella task.
 ### simple
 
 Call `EnterPlanMode`. The plan has: goal (1 line), success check, files to change, the
-steps, and one test to add or run. No docs on disk.
+steps with their agent markers (section 6), and one test to add or run. No docs on disk.
 
 ### smol
 
 1. Write `design.md` from `templates/design.md`.
 2. Run the **design grill** (section 4), one round only.
 3. Skip the `HITL` section.
-4. `Stages`: 1–5, starting with **Slice** (section 5).
+4. `Stages`: 1–5, starting with **Slice** (section 5), each with an agent marker (section 6).
 
 ### medium
 
@@ -108,7 +108,7 @@ Write the docs in this order. Each one reads the previous one.
 2. `proposal.md` (`templates/proposal.md`): summary (1–3 sentences), why (1–3 sentences),
    high-level overview of what changes.
 3. `design.md` (`templates/design.md`) with **1–2 HITL markers**. Run the **design grill**
-   (section 4) first. `Stages` follow section 5.
+   (section 4) first. `Stages` follow section 5, each with an agent marker (section 6).
 
 Stop after `proposal.md` and run the **proposal gate** (below) before writing `design.md`.
 
@@ -215,28 +215,32 @@ for a choice or for taste):
    only what was fixed. One round is normal; a second only for a `Risky` part.
 3. Show the human the result, what is still open, and what to decide. Wait for the OK.
 
-**Delegation** (big tier, `tasks.md` only). One marker per task, the cheapest agent that can do it:
+**Delegation** (every tier). The session that runs the spec leads: it hands out the work, reads the
+results, and runs the full checks unless a checking agent did. Agents build. Put one marker on each plan step (simple), stage
+(smol, medium), or task (big), with the cheapest agent and effort that can do it:
 
 | Marker | Agent | Use for |
 |--------|-------|---------|
-| `[low-dev]` | `low-dev` (haiku) | the default. Fill stubs that have failing tests, wiring, docs: 1–3 files, or one decided edit repeated over many |
-| `[mid-dev]` | `mid-dev` (sonnet) | Slice, Red, components of 4–10 files, the final check |
-| `[high-dev]` | `high-dev` (opus) | the check before each HITL stop, a hard refactor or tricky bug |
+| `[low-dev:low]` | `low-dev` (haiku) | one decided edit repeated over many files, renames, docs, config |
+| `[low-dev:medium]` | `low-dev` (haiku) | the default. Fill stubs that have failing tests, wiring: 1–3 files |
+| `[low-dev:high]` | `low-dev` (haiku) | 1–3 files with real logic or edge cases, and a clear check |
+| `[mid-dev:medium]` | `mid-dev` (sonnet) | Slice, Red, components of 4–10 files, checking a big chunk |
+| `[high-dev:medium]` | `high-dev` (opus) | the check before each HITL stop and of `Risky` parts, a hard refactor or tricky bug |
 
-- **Few, big tasks**: 5–10 in total. One task = one whole component with its tests and docs.
-  Never a separate task to run tests or update docs. Cut components so `low-dev` can build most of
-  them. Project limits, such as PR size, win over these numbers.
-- **A task is a goal and a check**, not a list of steps.
-- **Review rarely**: `high-dev` before each HITL stop, and one `mid-dev` task at the very end
-  (not needed if the work ends at a HITL stop that `high-dev` checked).
-  No other review tasks. Tests already cover each `low-dev` task.
-- `low-dev` failed twice? Give the task to `mid-dev`.
+- **Hand over a goal and a check**, not a list of steps: the goal, the files, the contract, and the
+  test that must pass.
+- **`low-dev` failed?** Try once more with `high` effort and the error. Failed again? Give it to `mid-dev`.
+- **Check big chunks only.** A chunk is big when it has over 10 files or crosses modules. `mid-dev`
+  checks it once, or `high-dev` if it is `Risky` or ends at a HITL stop. Never both. For smaller
+  work, the tests are the check.
+- **Few, big pieces.** One stage or task = one or more whole components with their tests and docs.
+  A stage too big for one `low-dev` goes to several in parallel, split by component. `tasks.md` has
+  5–10 tasks, and none of them only runs tests or updates docs. Project limits, such as PR size, win.
 - `[P]`: can run in parallel (different files, no dependency).
 
-When the tasks run later, spawn the marked agent with `effort: "medium"`. If those
-agents do not exist, use a general-purpose agent with the model from the table.
-The session that runs `tasks.md` leads these agents. For a long unattended run, start it on
-the strongest model you have (`fable` in Claude Code).
+Spawn the marked agent with the marked `effort`. If those agents do not exist, use a
+general-purpose agent with the model from the table. For a long unattended run, start the leading
+session on the strongest model you have (`fable` in Claude Code).
 
 ## 7. Finish
 
@@ -246,6 +250,7 @@ the strongest model you have (`fable` in Claude Code).
 - Check design principles: every complex part has a `Why complex` line, or is cut.
 - Check that the first stage or phase is the Slice (unless already built), and that the smoke
   test is one command or page that uses the real entry point.
+- Check that every plan step, stage, or task has an agent marker, and most of the building is on `low-dev`.
 - Report: the tier, the doc paths, the HITL list. Highlight (bold) what is unclear or
   important. Ask remaining open questions with `AskUserQuestion` (Grill rules, section 4),
   not as prose. Do not start implementing unless the user asks.
