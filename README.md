@@ -3,6 +3,7 @@
 | Skill | Description |
 | --- | --- |
 | [`spec`](.agents/skills/spec/SKILL.md) | Size a change (simple / smol / medium / big) and write only the spec docs that fit it. |
+| [`grill-design`](.agents/skills/grill-design/SKILL.md) | Challenge a proposal or design before building it: faster path to a result, cheap validation, big unknowns, unjustified complexity, deep modules, and whether an HTML explainer is worth it. Asks in short rounds, then edits the docs. Question rounds based on [mattpocock/skills](https://github.com/mattpocock/skills). |
 | [`grug-review`](.agents/skills/grug-review/SKILL.md) | Review a diff for proven bugs and for code a tired developer cannot follow at 3 AM. Small diffs (1–15 files) go to one `grug` agent on opus; big ones go to parallel `grug` agents on sonnet, one per batch. Inspired by [`grug-review`](https://github.com/stepankuzmin/skills/blob/main/.agents/skills/grug-review/SKILL.md) and [The Grug Brained Developer](https://grugbrain.dev/). |
 | [`visual-review`](.agents/skills/visual-review/SKILL.md) | One-page HTML overview of a PR with diagrams, before/after code, and a grug review. Adapted from [visual-explainer](https://github.com/nicobailon/visual-explainer) by Nico Bailon. |
 | [`diagram-design`](.agents/skills/diagram-design/SKILL.md) | One standalone HTML page with an inline SVG diagram or chart: architecture, flowchart, sequence, data flow, timeline, bar, waterfall, line, heatmap, scatter, sankey. Adapted from [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn Lavery. |
@@ -21,10 +22,11 @@ It rates findings with 12 pains (checked against *A Philosophy of Software Desig
 - Stepan Kuzmin's `grug` Claude Code plugin: the big-review batching flow
 - [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer): `visual-review` layout, Mermaid zoom, and section structure (MIT)
 - [cathrynlavery/diagram-design#0b9b10c](https://github.com/cathrynlavery/diagram-design/tree/0b9b10cab3dbf695642fa1a6c4b4f60df9083689/skills/diagram-design): `visual-review` architecture delta diagram and verifier, plus `diagram-design` and its `types/` reference files for flowchart, data-flow, timeline, bar, heatmap, sequence, line, sankey, scatter, waterfall, architecture (MIT)
+- [mattpocock/skills#6634aff](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling): `grill-design` question rounds are based on its `grilling` skill
 
 ## Install
 
-Claude Code and Codex install the whole `ds` plugin: `spec`, `grug-review`, `visual-review`, `diagram-design`, `dream`, `showboat-evidence`, and the `grug` agent. Only the Skills CLI can install a single skill.
+Claude Code and Codex install the whole `ds` plugin: `spec`, `grill-design`, `grug-review`, `visual-review`, `diagram-design`, `dream`, `showboat-evidence`, and the `grug` agent. Only the Skills CLI can install a single skill.
 
 ### spec only
 
@@ -120,6 +122,14 @@ With a free-form `input.md` kept outside the repo, force the `medium` tier:
 `proposal.md` and `design.md` go next to `input.md`. The skill stops after `proposal.md` to ask about open decisions.
 
 With free text, docs go to `docs/tasks/<date>-<slug>/` if the repo already has `docs/tasks/`. If it does not, the skill asks whether to create that folder or use one you name.
+
+### grill-design
+
+```bash
+/ds:grill-design docs/tasks/2026-10-24-faster-deploy/   # all docs in a task folder
+/ds:grill-design path/to/design.md                      # one doc
+/ds:grill-design                                        # the plan in this conversation
+```
 
 ### grug-review
 
