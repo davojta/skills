@@ -64,10 +64,10 @@ spec only the first one. The user can force a tier as the first argument (`/ds:s
 
 | Tier | Files | Modules | Risk | Output |
 |------|-------|---------|------|--------|
-| simple | 1–7 | 1 | none / minimal | plan mode, no docs |
-| smol | 8–15 | 2–7 | slight, contained | `design.md` |
-| medium | 16–30 | 8–15 | medium | `input.md` → `proposal.md` → `design.md` |
-| big | 31+ | 16+ | high | `input.md` → `research.md` → `proposal.md` → `design.md` → `tasks.md` + `validation.md` |
+| simple | 1–10 | 1–3 | none / minimal | plan mode, no docs |
+| smol | 11–20 | 4–10 | slight, contained | `design.md` |
+| medium | 21–40 | 11–20 | medium | `input.md` → `proposal.md` → `design.md` |
+| big | 41+ | 21+ | high | `input.md` → `research.md` → `proposal.md` → `design.md` → `tasks.md` + `validation.md` |
 
 Module = a top-level package or folder under the source root (e.g. `src/<pkg>/`), plus `tests/`,
 `docs/`, CI, or packaging config.
@@ -134,8 +134,8 @@ Stop after `proposal.md` and run the **proposal gate** (below) before writing `d
    CLI commands to run or the URL to open, and the expected result.
 7. Ask once: **visual plan?** (below)
 
-**Slice first?** The slice is a smol or medium change that runs end to end and tests the
-riskiest guess in `research.md`.
+**Slice first?** The slice runs end to end and tests the riskiest guess in `research.md`.
+Make it as small as possible: smol if you can, medium at most.
 
 - **Build it before the design**: recommend this when a ⚠️ or ❌ could change the design.
   Choosing it is the user's OK to implement the slice, and only the slice.
