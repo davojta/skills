@@ -58,19 +58,30 @@ number is clearly better and tests pass.
 ## 1. Pick the tier
 
 Read the code the change touches. Estimate files and modules. Pick the tier by the
-**highest** matching column. State the tier and the one-line reason before writing
-anything. The input asks for several results that could ship alone? Propose a split first, and
+**highest** matching column. State the tier, the risk level, and a one-line reason for each
+before writing anything, so the user can correct them. The input asks for several results that could ship alone? Propose a split first, and
 spec only the first one. The user can force a tier as the first argument (`/ds:spec smol ...`).
 
 | Tier | Files | Modules | Risk | Output |
 |------|-------|---------|------|--------|
-| simple | 1–10 | 1–3 | none / minimal | plan mode, no docs |
-| smol | 11–20 | 4–10 | slight, contained | `design.md` |
+| simple | 1–10 | 1–3 | minimal | plan mode, no docs |
+| smol | 11–20 | 4–10 | slight | `design.md` |
 | medium | 21–40 | 11–20 | medium | `input.md` → `proposal.md` → `design.md` |
 | big | 41+ | 21+ | high | `input.md` → `research.md` → `proposal.md` → `design.md` → `tasks.md` + `validation.md` |
 
 Module = a top-level package or folder under the source root (e.g. `src/<pkg>/`), plus `tests/`,
 `docs/`, CI, or packaging config.
+
+Risk = what happens if the change goes wrong:
+
+- **minimal**: easy to revert, and tests would catch it.
+- **slight**: users could notice, but a revert fixes it.
+- **medium**: it changes a public API, a schema, login or permissions, or something other teams or
+  services use.
+- **high**: a revert cannot undo it: data loss, a one-way migration, payments, leaked secrets.
+
+**Small but high risk** (simple or smol by files and modules): use medium, not big. The dangerous
+stage is marked `Risky`, and a HITL stop comes before it runs on real data or users.
 
 ## 2. Where docs go
 
