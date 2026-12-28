@@ -86,6 +86,8 @@ Recommend **yes** when at least two are true:
 - Someone other than the author must approve the design.
 - The work spans several sessions or people, so progress needs one place to look.
 
+`explainer.html` already exists (`spec` can write one)? Do not ask. Update it after the edits in section 5.
+
 If yes, ask it as the last question of the last round. Otherwise the answer is **no**: the Markdown docs are enough, and a page is one more thing to keep true.
 
 If the user agrees, write `explainer.html` next to the design, after the edits in section 5.
@@ -112,7 +114,7 @@ An answer that stays in the chat is lost. When no question is open:
    - Spikes: first in `Stages` or `tasks.md`, with their pass/fail result.
    - Checks: `Test scenarios`, or `Done when` of the stage.
    - `input.md` is the user's text. Never edit it.
-3. Read the edited docs once more. File map, stages, tasks, and tests must match what was cut.
+3. Read the edited docs once more. Contracts, stages, tasks, and tests must match what was cut.
 
 The plan lives only in the chat? Reply with the revised plan instead of editing files.
 

@@ -10,7 +10,13 @@ Turn a change request into the smallest spec that fits its size and risk.
 
 ## Style (all docs)
 
-- Very laconic. Simple technical English. No filler, no marketing words.
+- Short, in full simple sentences. No filler, no marketing words.
+- **Fix the what, leave the how.** Write the goal, limits, contracts, and checks. Leave internal
+  steps, helpers, and private types to whoever builds it: written steps block better solutions.
+- **One fact, one place.** Link to it from other docs, do not repeat it.
+- **Delete empty sections.** A template is a menu, not a form.
+- Length limits, in lines: `proposal.md` 50, `design.md` 80 (smol), 120 (medium), 160 (big),
+  `research.md` 120, `tasks.md` 50. Over the limit? Cut detail first, then scope.
 - Plain language: common words, short sentences, active voice. Say what happens, not an
   abstraction of it ("retry the download 3 times", not "add resilience").
 - Explain each domain term or acronym once, on first use.
@@ -45,24 +51,23 @@ Say how we will know the change worked, before saying how to build it.
 - Only a human can judge it (looks, wording)? Say who looks at what.
 - It lives in one place: the plan (simple), `design.md` (smol), `proposal.md` (medium, big).
 
-**Scored change**: success is a number to beat (speed, accuracy, size). Fix the goal, the check,
-and the limits. Leave the approach open, so a better one can win:
-
-- `Types: critical path` lists only signatures that must stay as they are.
-- `Stages` are: measure, try, keep a change only if the number is clearly better and tests pass.
+**Scored change**: success is a number to beat (speed, accuracy, size). `Contracts` lists only
+signatures that must stay as they are. `Stages` are: measure, try, keep a change only if the
+number is clearly better and tests pass.
 
 ## 1. Pick the tier
 
 Read the code the change touches. Estimate files and modules. Pick the tier by the
 **highest** matching column. State the tier and the one-line reason before writing
-anything. The user can force a tier as the first argument (`/ds:spec smol ...`).
+anything. The input asks for several results that could ship alone? Propose a split first, and
+spec only the first one. The user can force a tier as the first argument (`/ds:spec smol ...`).
 
 | Tier | Files | Modules | Risk | Output |
 |------|-------|---------|------|--------|
 | simple | 1–7 | 1 | none / minimal | plan mode, no docs |
-| smol | 8–15 | 1–3 | slight, contained | `design.md` |
-| medium | 15–30 | 3–7 | medium | `input.md` → `proposal.md` → `design.md` |
-| big | 30+ | 7+ | high | `input.md` → `research.md` → `proposal.md` → `design.md` → `tasks.md` + `validation.md` |
+| smol | 8–15 | 2–3 | slight, contained | `design.md` |
+| medium | 16–30 | 4–7 | medium | `input.md` → `proposal.md` → `design.md` |
+| big | 31+ | 8+ | high | `input.md` → `research.md` → `proposal.md` → `design.md` → `tasks.md` + `validation.md` |
 
 Module = a top-level package or folder under the source root (e.g. `src/<pkg>/`), plus `tests/`,
 `docs/`, CI, or packaging config.
@@ -70,7 +75,7 @@ Module = a top-level package or folder under the source root (e.g. `src/<pkg>/`)
 ## 2. Where docs go
 
 - Argument is a path to an existing `input.md`: write all docs next to it, in its folder.
-  Do not touch `input.md`.
+  Do not touch `input.md`. A doc you would write is already there? Ask before replacing it.
 - Argument is free text: check `docs/tasks/` in the repo.
   - It exists and is not empty: write to `docs/tasks/<YYYY-MM-DD>-<slug>/`.
   - Missing or empty: call `AskUserQuestion` before writing. Options: `docs/tasks/<YYYY-MM-DD>-<slug>/`
@@ -92,7 +97,7 @@ steps, and one test to add or run. No docs on disk.
 1. Write `design.md` from `templates/design.md`.
 2. Run the **design grill** (section 4), one round only.
 3. Skip the `HITL` section.
-4. `Stages`: 1–5.
+4. `Stages`: 1–5, starting with **Slice** (section 5).
 
 ### medium
 
@@ -103,7 +108,7 @@ Write the docs in this order. Each one reads the previous one.
 2. `proposal.md` (`templates/proposal.md`): summary (1–3 sentences), why (1–3 sentences),
    high-level overview of what changes.
 3. `design.md` (`templates/design.md`) with **1–2 HITL markers**. Run the **design grill**
-   (section 4) first. `Stages` start with **Red** and **Green** (section 5).
+   (section 4) first. `Stages` follow section 5.
 
 Stop after `proposal.md` and run the **proposal gate** (below) before writing `design.md`.
 
@@ -119,13 +124,31 @@ Stop after `proposal.md` and run the **proposal gate** (below) before writing `d
 
 1. `input.md`: as for medium.
 2. `research.md` (`templates/research.md`): existing patterns in the code, verified facts
-   vs assumptions vs gaps, decision matrix. Use subagents for broad code search if needed.
-3. `proposal.md`, as for medium. Run the proposal gate.
+   vs assumptions vs gaps, decision matrix, **first slice**. Use subagents for broad code
+   search if needed.
+3. `proposal.md`, as for medium. Run the proposal gate, and ask there: **slice first?** (below)
 4. `design.md` with **3–5 HITL markers**. Run the **design grill** (section 4) first.
-5. `tasks.md` (`templates/tasks.md`): each task has a delegation marker (below). Phases
-   after setup are **Red**, then **Green** (section 5).
+   No `Stages` section: `tasks.md` has them.
+5. `tasks.md` (`templates/tasks.md`): phases follow section 5, tasks follow section 6.
 6. `validation.md` (`templates/validation.md`): one block per HITL marker, with exact
    CLI commands to run or the URL to open, and the expected result.
+7. Ask once: **visual plan?** (below)
+
+**Slice first?** The slice is a smol or medium change that runs end to end and tests the
+riskiest guess in `research.md`.
+
+- **Build it before the design**: recommend this when a ⚠️ or ❌ could change the design.
+  Choosing it is the user's OK to implement the slice, and only the slice.
+  1. Spec and build it as its own change in `<folder>-slice/`. With a ledger, set `parent:`.
+  2. Write `Slice result` in `research.md` and correct `proposal.md`. The direction changed?
+     Run the proposal gate again.
+  3. Design the rest. The slice stays as real code, so the build starts at Red.
+- **Design it all now**: recommend this when the path is already proven in this repo.
+  The slice is then phase 1, cut down to one task.
+
+**Visual plan?** A page that shows the plan and tracks progress. Recommend it only when the work
+spans several sessions or people. If yes, write `explainer.html` from `templates/explainer.html`.
+At the end of each phase, update `tasks.md` first, then the page.
 
 ## 4. Grill
 
@@ -147,52 +170,79 @@ Steps:
    Put what is still open under `Open decisions` with its default, and go on.
 5. Write each answer into the doc it shaped.
 
-## 5. Build order (medium, big)
+## 5. Build order
 
-Core first, tests first. "Core" = the functions and types in `Types: critical path`.
+Get something real running first. smol: Slice, then the rest. medium and big: all four.
+"Core" = the functions and types in `Contracts`.
 
-1. **Red: core stubs + tests.** Add the core types and functions with their real signatures
-   and stub bodies that throw (`NotImplementedError`, `throw new Error("not implemented")`).
-   Write the core tests from `Test scenarios` (T1–T3) against the stubs. Run them.
-   Done when: the tests run and fail on the stub error only, not on import, syntax,
-   or setup errors.
-2. **Green: core implementation.** Fill the stubs. Do not edit the Red tests to make them
-   pass; if one looks wrong, say why and ask first. Done when: the core tests pass.
-3. Then integration (wiring, CLI, errors) and polish. Each stage leaves tests green.
+1. **Slice.** The thinnest path that really runs: one real input, the real entry point, a real
+   output. Write test T1 first, then only the code it needs; hardcode the rest. It is one task.
+   Too big? Cut cases and options, not layers. A refactor moves one caller.
+   Done when: T1 and the `Smoke test` pass. If it shows the design is wrong, fix the design first.
+2. **Red.** The other core types and functions with real signatures and bodies that throw,
+   plus the other core tests. Done when: T1 passes, and the new tests fail on the stub error
+   only, not on import, syntax, or setup errors.
+3. **Green.** Fill the stubs. Do not edit the tests to make them pass; if one looks wrong, say why
+   and ask first. Done when: core tests and smoke test pass.
+4. **Rest.** Remaining wiring, errors, docs. Done when: the full test suite passes.
+
+**Check little, on purpose.** Models over-check by default, and that costs more time than it saves:
+
+- After a change, run only the tests for that change, once. Run the full suite once, at the end.
+- Do not re-run passing tests, add benchmarks, or compare old and new output unless the spec asks.
+- Found other work? List it at the end, do not do it.
+- Risky part (migration, data loss, security, concurrency)? Mark it `Risky` in its stage or task,
+  and check it as much as needed.
 
 ## 6. Markers
 
 **HITL** (human in the loop). A point where a human must check before work continues.
-Put it inline at the decision it guards and list every marker in the `HITL` section:
-
-```markdown
-> **[HITL-1]** Check: <what to confirm>. Why: <risk if wrong>. How: <file / command / page>.
-```
+Describe it once in the `HITL` section, and put `[HITL-1]` in the stage or task list where work stops.
 
 Good HITL spots: data loss or destructive ops, public API or schema changes, security
 and secrets, choices between options with real trade-offs, outputs that need human taste
 (e.g. LLM output quality).
 
-**Delegation** (big tier, `tasks.md` only). One marker per task:
+The human gets work that already passes. Before each HITL stop (skip this when the stop only asks
+for a choice or for taste):
 
-| Marker | Agent | Effort | Use for |
-|--------|-------|--------|---------|
-| `[low-dev]` | `low-dev` (haiku) | medium | 1–3 files, mechanical edits, running checks |
-| `[mid-dev]` | `mid-dev` (sonnet) | medium | 4–10 files, features, refactors, unit tests |
-| `[high-dev]` | `high-dev` (opus) | medium | cross-module design, hard refactors, tricky bugs |
+1. `high-dev` (opus) runs the tests and the HITL check, and reviews the diff since the last stop.
+   It reports only problems that break a check, a contract, or `Must not change`.
+2. The lead drops wrong findings. `low-dev` or `mid-dev` fixes the rest, and `high-dev` checks
+   only what was fixed. One round is normal; a second only for a `Risky` part.
+3. Show the human the result, what is still open, and what to decide. Wait for the OK.
+
+**Delegation** (big tier, `tasks.md` only). One marker per task, the cheapest agent that can do it:
+
+| Marker | Agent | Use for |
+|--------|-------|---------|
+| `[low-dev]` | `low-dev` (haiku) | the default. Fill stubs that have failing tests, wiring, docs: 1–3 files, or one decided edit repeated over many |
+| `[mid-dev]` | `mid-dev` (sonnet) | Slice, Red, components of 4–10 files, the final check |
+| `[high-dev]` | `high-dev` (opus) | the check before each HITL stop, a hard refactor or tricky bug |
+
+- **Few, big tasks**: 5–10 in total. One task = one whole component with its tests and docs.
+  Never a separate task to run tests or update docs. Cut components so `low-dev` can build most of
+  them. Project limits, such as PR size, win over these numbers.
+- **A task is a goal and a check**, not a list of steps.
+- **Review rarely**: `high-dev` before each HITL stop, and one `mid-dev` task at the very end
+  (not needed if the work ends at a HITL stop that `high-dev` checked).
+  No other review tasks. Tests already cover each `low-dev` task.
+- `low-dev` failed twice? Give the task to `mid-dev`.
+- `[P]`: can run in parallel (different files, no dependency).
 
 When the tasks run later, spawn the marked agent with `effort: "medium"`. If those
 agents do not exist, use a general-purpose agent with the model from the table.
 The session that runs `tasks.md` leads these agents. For a long unattended run, start it on
 the strongest model you have (`fable` in Claude Code).
-Mark `[P]` when a task can run in parallel (different files, no dependency).
 
 ## 7. Finish
 
-- Re-read every doc once. Cut any line that does not help someone implement or review.
+- Re-read every doc once. Cut any line that does not help someone implement or review, any
+  step the implementer can work out, and anything said twice. Check the length limits.
 - Check that file paths and type names exist (or are marked as new).
 - Check design principles: every complex part has a `Why complex` line, or is cut.
-- medium/big: `Stages` (or `tasks.md` phases) start with Red, then Green.
+- Check that the first stage or phase is the Slice (unless already built), and that the smoke
+  test is one command or page that uses the real entry point.
 - Report: the tier, the doc paths, the HITL list. Highlight (bold) what is unclear or
   important. Ask remaining open questions with `AskUserQuestion` (Grill rules, section 4),
   not as prose. Do not start implementing unless the user asks.

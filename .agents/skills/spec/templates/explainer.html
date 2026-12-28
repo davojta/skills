@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- Mirror of tasks.md. Update tasks.md first, then this page, at the end of each phase.
+     Row status: class and text are both one of todo, doing, done, blocked. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&lt;name&gt;: plan</title>
+<style>
+  :root { color-scheme: light dark;
+    --bg: light-dark(#fff, #16181d); --fg: light-dark(#1c1e21, #e6e6e6); --dim: light-dark(#5c636b, #a0a7b0);
+    --line: light-dark(#d8dce0, #363b43); --box: light-dark(#f5f6f8, #1f2229);
+    --done: light-dark(#1a7f37, #56d364); --doing: light-dark(#0969da, #6cb6ff); --blocked: light-dark(#c4291c, #ff8178); }
+  body { margin: 0 auto; max-width: 60rem; padding: 1.5rem 1rem; background: var(--bg); color: var(--fg);
+    font: 16px/1.5 system-ui, sans-serif; overflow-wrap: anywhere; }
+  h1 { font-size: 1.6rem; margin: 0 0 .5rem; } h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+  .dim { color: var(--dim); }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .5rem 0; }
+  .flow b { width: 4rem; } .flow span { border: 1px solid var(--line); background: var(--box); border-radius: 6px; padding: .3rem .6rem; }
+  .flow .new { border: 2px solid var(--doing); }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 34rem; }
+  th, td { text-align: left; vertical-align: top; padding: .5rem; border-bottom: 1px solid var(--line); }
+  th { white-space: nowrap; }
+  .status { font-weight: 600; white-space: nowrap; }
+  .done .status { color: var(--done); } .doing .status { color: var(--doing); } .blocked .status { color: var(--blocked); }
+  .todo .status { color: var(--dim); }
+</style>
+</head>
+<body>
+<h1>&lt;name&gt;</h1>
+<p>&lt;The problem and the result, 2–3 sentences.&gt;</p>
+<p class="dim">Updated: &lt;YYYY-MM-DD&gt; · <a href="design.md">design</a> · <a href="tasks.md">tasks</a> · <a href="validation.md">validation</a></p>
+
+<h2>Progress</h2>
+<p><strong>Now:</strong> &lt;current phase&gt;. <strong>Needs you:</strong> &lt;next HITL, or "nothing"&gt;.</p>
+<div class="scroll"><table>
+<thead><tr><th>Phase</th><th>Status</th><th>Check</th><th>Proof</th></tr></thead>
+<tbody>
+<tr class="doing"><td>1. Slice</td><td class="status">doing</td><td><code>&lt;smoke command&gt;</code></td><td>&lt;commit, PR, or output&gt;</td></tr>
+<tr class="todo"><td>2. Red</td><td class="status">todo</td><td>New tests fail on the stub only</td><td></td></tr>
+<tr class="todo"><td>3. Green, HITL-1</td><td class="status">todo</td><td>&lt;what the human checks&gt;</td><td></td></tr>
+<tr class="todo"><td>4. Rest</td><td class="status">todo</td><td>Full tests and lint</td><td></td></tr>
+</tbody>
+</table></div>
+
+<h2>What changes</h2>
+<!-- Real component names. class="new" marks what this change adds. -->
+<div class="flow"><b>Before</b><span>&lt;input&gt;</span>→<span>&lt;A&gt;</span>→<span>&lt;output&gt;</span></div>
+<div class="flow"><b>After</b><span>&lt;input&gt;</span>→<span>&lt;A&gt;</span>→<span class="new">&lt;B&gt;</span>→<span>&lt;output&gt;</span></div>
+
+<h2>Decisions</h2>
+<ul><li>&lt;decision&gt;: &lt;reason&gt;</li></ul>
+
+<h2>Unknowns</h2>
+<ul><li>&lt;unknown&gt;: &lt;how and when we find out&gt;</li></ul>
+</body>
+</html>

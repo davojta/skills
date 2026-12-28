@@ -11,76 +11,56 @@ Tier: <smol | medium | big> · Date: <YYYY-MM-DD> · Proposal: [proposal.md](pro
 
 ## Data flow
 
-<!-- 3–7 parts. Input on the left, output on the right. Name real components. -->
+<!-- 3–7 parts. Name real components. Add a line under it only for a part whose job is not clear from its name. -->
 
 ```
-<input> → [<Component A>] → [<Component B>] → [<Component C>] → <output>
+<input: Type> → [<Component A>] → [<Component B>] → <output: Type>
 ```
 
-| # | Component | In | Transform | Out |
-|---|-----------|----|-----------|-----|
-| 1 | `<module.func>` | `<Type>` | <what it does, one line> | `<Type>` |
-| 2 | | | | |
+## Contracts
 
-## Complexity budget
-
-<!-- KISS. List only parts beyond plain functions + data. Empty table is the goal. -->
-
-| Part | Why complex (use case / constraint) | Simpler option rejected, because |
-|------|-------------------------------------|----------------------------------|
-| `<cache / queue / pattern / dep>` | <one line> | <one line> |
-
-## Types: data flow
-
-<!-- Main types that move through the flow above. Real names, or "new". -->
-
-```<lang>
-<type Name>  // <file> ✅ | new
-  <field>: <type>  // <meaning>
-```
-
-## Types: critical path
-
-<!-- Types and signatures this change touches. Show before → after. -->
+<!-- Only types and signatures that other code, data, or people depend on. Internal ones are the implementer's choice. -->
 
 | Symbol | File | Before | After |
 |--------|------|--------|-------|
-| `<func/class>` | `<path>` | `<old signature>` | `<new signature>` |
+| `<func / type>` | `<path>` | `<old signature, or "new">` | `<new signature>` |
+
+## Complexity
+
+<!-- Only parts beyond plain functions + data. None? Delete this section. -->
+
+- `<cache / queue / pattern / dep>`. Why complex: <use case / constraint>. Simpler option rejected: <option>, because <reason>.
+
+## Smoke test
+
+<!-- The first slice: the thinnest path that really runs. Built first. -->
+
+- Run: `<one command or URL>` → <expected result>, in <seconds / minutes>
+- Proves: <the riskiest guess it tests>
+- Hardcoded or left out for now: <list>
 
 ## Test scenarios
 
-**T1 positive: <name>**
-- Given: <state / input>
-- Action: <call / command>
-- Result: <exact expected output or state>
+<!-- T1 is the slice. Add more only for a different risk. -->
 
-**T2 negative: <name>**
-- Given: <invalid or edge input>
-- Action: <call / command>
-- Result: <rejected how, nothing changed>
-
-**T3 error handling: <name>**
-- Given: <dependency fails: network, service down, bad file>
-- Action: <call / command>
-- Result: <error type / message / exit code, no partial writes>
+- **T1 positive**: given <input>, <call / command> → <exact output or state>
+- **T2 negative**: given <invalid or edge input>, <call / command> → <rejected how, nothing changed>
+- **T3 error**: given <dependency fails>, <call / command> → <error / exit code, no partial writes>
 
 ## HITL
 
-<!-- smol: delete this section. medium: 1–2. big: 3–5. Also put each marker inline at its decision. -->
+<!-- smol: delete this section. medium: 1–2. big: 3–5. -->
 
-> **[HITL-1]** Check: <what>. Why: <risk>. How: <file / command / page>.
-
-## File map
-
-| File | Change | Why |
-|------|--------|-----|
-| `<path>` | new / mod / del | <one line> |
+- **[HITL-1]** Check: <what>. Why: <risk if wrong>. How: <file / command / page>.
 
 ## Stages
 
-<!-- smol: 1–5. Each stage leaves tests green.
-     medium/big: stage 1 is Red, stage 2 is Green (SKILL.md section 5). Only Red ends with failing tests. -->
+<!-- big: delete this section, tasks.md has it. smol: 1–5 stages, Slice first, no Red/Green.
+     medium: as below (SKILL.md section 5). Only Red ends with failing tests. -->
 
-1. Red: core stubs + tests T1–T3: <files>. Done when: tests fail on the stub error only.
-2. Green: core implementation: <files>. Done when: core tests pass.
-3. <stage>: <files>. Done when: <test or check>.
+Tests: only the ones for the change, once per stage. Full suite once, at the end. More only for a stage marked `Risky`.
+
+1. Slice: `<files>`. Done when: T1 and the smoke test pass.
+2. Red: `<files>`. Done when: T1 passes, new tests fail on the stub error only.
+3. Green: `<files>`. Done when: core tests and smoke test pass. Then stop at [HITL-1].
+4. <rest>: `<files>`. Done when: full test suite passes.
