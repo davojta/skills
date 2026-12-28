@@ -187,7 +187,8 @@ Get something real running first. smol: Slice, then the rest. medium and big: al
 "Core" = the functions and types in `Contracts`.
 
 1. **Slice.** The thinnest path that really runs: one real input, the real entry point, a real
-   output. Write test T1 first, then only the code it needs; hardcode the rest. It is one task.
+   output. Make the `Smoke test` pass first, then write test T1 for that path. Hardcode the rest.
+   It is one task.
    Too big? Cut cases and options, not layers. A refactor moves one caller.
    Done when: T1 and the `Smoke test` pass. If it shows the design is wrong, fix the design first.
 2. **Red.** The other core types and functions with real signatures and bodies that throw,
